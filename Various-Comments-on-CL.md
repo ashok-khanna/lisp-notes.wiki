@@ -1,0 +1,1 @@
+[PJB] There's a convention that single-word predicates use p as suffix and multi-word predicates use -p. But if the predicate name is itself prefixed, we don't modify it with a -p, e.g. string-lessp (it's not like we test for things that should be string-lesses)
