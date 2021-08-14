@@ -4,7 +4,7 @@ In general, it is good to be as consistent with the style used by the built-in f
 (let ((list (list 1 2 3))
       ...)
    ...)
-```lisp
+```
 
 where `list` refers both to a variable and the function `list` that generates a list. Thus, mostly we should use the same name (a noun) for both variables and lists:
 
