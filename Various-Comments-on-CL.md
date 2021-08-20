@@ -133,3 +133,7 @@ lisp123_
 mfiano: Thanks, I tried it, but I only get it now, I didn't read through carefully the first time I looked at the output
 pjb
 lisp123_: note in (block foo (tagbody foo (if (foo foo) (go foo) (return-from foo 42))))
+
+there 4 different things named foo: a block, a tag, a function and a variable.
+pjb
+lisp123_: you can invent new name spaces. You only need to provide an operator such as function to map symbols to objects.
