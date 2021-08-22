@@ -24,3 +24,5 @@
                    (c (+ a 15)))
   c)
 ```
+
+[PJB] you can use (time …) to get a report on the time needed to compute …
