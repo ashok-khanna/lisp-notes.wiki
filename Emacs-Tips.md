@@ -17,3 +17,10 @@
 - g update contents of dired buffer
 - s toggle between alphabetical and date time order
 - + create directory
+- m mark files
+- u unmark files
+- t toggle marks
+* s - select all
+D - delete file (marked not flagged vs. x which does for latter)
+L - load emacs lisp file
+Instead of flagging a file with ‘D’, you can mark the file with some other character (usually ‘*’). Most Dired commands to operate on files use the files marked with ‘*’. The only command that operates on flagged files is x, which deletes them.
