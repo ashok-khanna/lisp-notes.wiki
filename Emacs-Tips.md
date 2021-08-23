@@ -9,8 +9,8 @@
 - x delete
 - f to visit files
 - v to visit files in "view mode"
-- C copy the file
-- R rename the file
+- C copy the file The argument new is the directory to copy into, or (if copying a single file) the new name. This is like the shell command cp.
+- R rename the file Rename the specified files (dired-do-rename). If you rename a single file, the argument new is the new name of the file. If you rename several files, the argument new is the directory into which to move the files (this is like the shell command mv).
 - T touch the file to change timestamp
 - =compare files
 - i insert contents of subdirectory into dired buffer
@@ -24,3 +24,4 @@
 D - delete file (marked not flagged vs. x which does for latter)
 L - load emacs lisp file
 Instead of flagging a file with ‘D’, you can mark the file with some other character (usually ‘*’). Most Dired commands to operate on files use the files marked with ‘*’. The only command that operates on flagged files is x, which deletes them.
+
