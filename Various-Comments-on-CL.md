@@ -137,3 +137,5 @@ lisp123_: note in (block foo (tagbody foo (if (foo foo) (go foo) (return-from fo
 there 4 different things named foo: a block, a tag, a function and a variable.
 pjb
 lisp123_: you can invent new name spaces. You only need to provide an operator such as function to map symbols to objects.
+
+[Aflr] Use *print-length* and *print-level* to control how much of a list is PRINTED
