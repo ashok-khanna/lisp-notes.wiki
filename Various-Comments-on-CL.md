@@ -1,3 +1,6 @@
+[AK] When working with very idiosyncratic code, its fine to condense and avoid using too many helper functions as it makes it easier to read if everything in one place. This likely makes the code look more procedural in nature, sort of like a "recipe". See save-test in parachute-repo
+
+
 [PJB] There's a convention that single-word predicates use p as suffix and multi-word predicates use -p. But if the predicate name is itself prefixed, we don't modify it with a -p, e.g. string-lessp (it's not like we test for things that should be string-lesses)
 
 
