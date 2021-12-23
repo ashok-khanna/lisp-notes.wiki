@@ -1,0 +1,18 @@
+Use standard-class for version with slots
+
+inherit from that
+
+(name ...) -> Create Object
+
+(expression ...) -> Access or Create?
+But if you do name-expression -> Then can access the slot
+
+But then cannot access as (expression *) as in get expression regardless of *
+
+So better to do make-expression -> More consistent.
+
+So (defclass result () ())
+
+(defclass standard-result (result) ((expression :accessor expression)))
+
+make-result to create result
