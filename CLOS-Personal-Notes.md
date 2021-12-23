@@ -16,3 +16,5 @@ So (defclass result () ())
 (defclass standard-result (result) ((expression :accessor expression)))
 
 make-result to create result
+
+If slot is itself a class type, then name as (expression) if it is not, then call it result-expression
