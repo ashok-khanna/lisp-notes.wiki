@@ -15,7 +15,7 @@ multi methods vs defining classes and specialising: depends on whether you need 
 
 interface vs implementation
 
-storing multiple values
+storing multiple values -> if passing multiple values, classes makes sense but if only one value then consider normal functions and return values -> classes should be exposed whereas for area you want to isolate you can stick to local/internal functions to signify locality
 
 separating cond statements and control flow from a function to multiple functions
 
