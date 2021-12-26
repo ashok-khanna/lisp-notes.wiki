@@ -9,6 +9,16 @@ With the former, you should create the class for the slot and then inherit it to
 
 Better to inherit a class then to set a slot to it as this way you dont need two levels of access to read the class (first to get the slot / class then to access its slots)
 
+typically keep protocols in one file
 
+multi methods vs defining classes and specialising: depends on whether you need to transfer the whole object
+
+interface vs implementation
+
+storing multiple values
+
+separating cond statements and control flow from a function to multiple functions
+
+protocols represent both code and data and are an organizational tool
 
 We should try to be as modular as possible, thus every class should be in general defined 
