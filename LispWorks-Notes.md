@@ -30,3 +30,17 @@ There is probably a better way, but at least this works. To get slime to connect
 ```lisp
 (setq inferior-lisp-program "~/lw-console")  
 ```
+
+Now the above will not work if you want QuickLisp as well. I modified resave.lisp as follows to get me QuickLisp, but for the below to work you will of course need to install QL first and also edit the path in the below to where setup.lisp is saved:
+
+```lisp
+(in-package "CL-USER")
+(load-all-patches)
+(require "asdf")
+
+(when (probe-file "~/.quicklisp/setup.lisp")
+  (load "~/.quicklisp/setup.lisp"))
+
+
+(save-image "~/lw-console" :console t :environment nil :multiprocessing t)
+```
