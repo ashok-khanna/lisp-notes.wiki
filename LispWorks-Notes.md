@@ -1,5 +1,14 @@
 Below are some notes for running LispWorks 8.0 (assumes HobbyistDV or above license, although anything that does not relate to saving images or delivering applications should work on lower licenses too) on macOS 64-bit.
 
+## Disable Dark Mode on LispWorks (works on Monterrey)
+Follow instructions here: https://apple.stackexchange.com/questions/338044/can-i-turn-to-dark-mode-only-for-specific-apps-in-macos-mojave
+
+Basically need to do the following in Terminal:
+
+```bash
+defaults write com.lispworks.lispworks64 NSRequiresAquaSystemAppearance -bool yes
+```
+
 ## Accessing LW through Slime
 
 Instructions are available here: http://www.lispworks.com/documentation/lw80/lw/lw-starting-lw-ug-4.htm
