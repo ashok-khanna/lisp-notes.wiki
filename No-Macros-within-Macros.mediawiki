@@ -96,3 +96,15 @@ pjb
 Note how this is a difference between lambda, so the naive transformation (let ((v1 e1) … (vn en)) . body) -> ((lambda (v1 … vn) . body) e1 … en) is faulty.
 lisp123
 I see
+pjb
+well, it still works in this direction. for lambda to let you'd have to be more careful.
+lisp123
+Why is that?
+pjb
+((lambda (x) "docstring" (declare (integer x)) "result") 2) #| --> "result" |#   (let ((x 2)) "docstring" (declare (integer x)) "result") #| ERROR: While compiling an anonymous function : The DECLARE expression (declare (integer x)) is being treated as a form, possibly because it's the result of macroexpansion. DECLARE expressions can only appear in specified contexts and must be actual subexpressions of the containing forms. |#
+pjb
+because the docstring can appear in the middle of declarations.
+pjb
+but in a LET, that would stop the processing of DECLAREs
+lisp123
+Ah got it
