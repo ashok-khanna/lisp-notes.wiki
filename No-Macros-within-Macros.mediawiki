@@ -33,13 +33,13 @@ lisp123
 pjb: Thanks for this useful information, just trying to process it now
 rotateq
 lisp123: but you maybe could wrap a symbol-macrolet or macrolet form around
-lisp123
+16:51 lisp123
 pjb: Thanks, I think I get most of it. Does that mean something like LET was defined in a way that allows arbitrary macros to occur within it and be macroexpanded?
 lisp123
 rotateq: I will read into that as well
 rotateq
 lisp123: but be careful, they can't fire always (the macrolets). well, at compile-time
-rotateq
+16:53 rotateq
 and no, i would say it's more to the macroexpander itself
 pjb
 rotateq: the point is that slot lists in defclass are not lisp forms, they're just literal arguments to defclass, and no macroexpansion is done on them, so symbol-macrolets cannot work.
@@ -67,3 +67,5 @@ lisp123
 An Example of what pjb just said
 lisp123
 I get it now - thanks!
+lisp123
+And to answer my own question (For anyone else) -> Does that mean something like LET was defined in a way that allows arbitrary macros to occur within it and be macroexpanded? --> NO when those arbitrary macros return lisp forms
