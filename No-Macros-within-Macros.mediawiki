@@ -47,7 +47,7 @@ lisp123
 (I guess LET is a special form, but assuming it was implemented as a macro)
 rotateq
 LET, LET* and LOCALLY are special ops
-pjb
+16:54 pjb
 rotateq: again, if you want to be able to use such extensions, you need to define your own defclass macro to perform the required macroexpansions.
 rotateq
 okay pjb! thanks :)
@@ -57,7 +57,7 @@ pjb
 rotateq: yes. But you can essentially ignore the difference between special operators and macros, since an implementation can implement any special operator as a macro, and any standard macro as a special operator.
 rotateq
 yes yes
-rotateq
+16:55 rotateq
 or as shown in the wonderful and heavy 10 pages paper about metacircular semantics
 rotateq
 "oh, now we define LABELS with FLET"
@@ -65,7 +65,34 @@ rotateq
 https://github.com/sbcl/sbcl/blob/d35ad6f9bee212499cb827fec3195bf2064c10a2/src/code/parse-body.lisp#L20
 lisp123
 An Example of what pjb just said
-lisp123
+17:03 lisp123
 I get it now - thanks!
 lisp123
 And to answer my own question (For anyone else) -> Does that mean something like LET was defined in a way that allows arbitrary macros to occur within it and be macroexpanded? --> NO when those arbitrary macros return lisp forms
+rotateq has left IRC (Quit: tschav mit 'v')
+pjb
+lisp123: it depends on the subexpression of let.
+pjb
+lisp123: for example, the first subexpression of let is processed specially, as a list of bindings.
+lisp123
+pjb: Yes, that makes sense
+pjb
+Then let processes one docstring and one or more declare expressions in the body, followed by body forms.
+pjb
+Only the body forms are processed as code form, ie. macroexpanded, etc.
+lisp123
+I never knew LET had docstrings!
+pjb
+Plus the initialization expressions in the bindings, of course.
+pjb
+lisp123: oops, I'm confused, LET doesn't have docstrings.
+lisp123
+ah ok
+pjb
+That would be taken as a body form.
+lisp123
+This all makes sense now, and why PARSE-BODY in SBCL parses for declare expressions
+pjb
+Note how this is a difference between lambda, so the naive transformation (let ((v1 e1) … (vn en)) . body) -> ((lambda (v1 … vn) . body) e1 … en) is faulty.
+lisp123
+I see
