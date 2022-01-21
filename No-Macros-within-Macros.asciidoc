@@ -1,0 +1,69 @@
+lisp123
+I have a stupid question
+You have joined the channel
+lisp123 has joined (~lisp123@5.30.23.247)
+Topic: Common Lisp questions answered here! (Lisp-Koans #u"https://github.com/google/lisp-koans") (CL-on-Exercism #u"https://exercism.io/tracks/common-lisp") (Online-Tutorial #u"http://cliki.net/Online+Tutorial") (Books #u"http://cliki.net/Lisp+Books")
+phoe set the topic at: 21 May 2021 at 6:00 pm
+lisp123
+Can I put a macro within a macro?
+Mode: +nt
+Created at: 19 May 2021 at 8:00 pm
+lisp123
+(e.g. (defclass () (my-slots-macro)) where my-slots-macro expands into the necessary slot forms
+tyson2 has joined (~user@bras-base-toroon0624w-grc-19-70-31-33-162.dsl.bell.ca)
+pjb
+lisp123: nope.
+pjb
+lisp123: the reason is because slots are not a lisp form, and a macro must return a lisp form.
+pjb
+instead, write a function: (generate-my-slot-list)  and write a macro (defmacro define-class-with-my-slot-list (…) `(defclass () ,(generate-my-slot-list)))
+lisp123
+pjb: Thanks! That will be very useful
+pjb
+The point is that lisp operators are scoped by their form. You cannot have an effect inside-out. You must define an enclosing operator (macro), and have it process the inside form specifically.
+pjb
+lisp123: take for example, declarations. DECLARE only works in lisp forms that are prepared to process them: LET, LET*, LAMBDA, LOCALLY, etc.  
+pjb
+If you wanted to define an operator similar to DECLARE, you would have to define enclosing forms, to process it.
+pjb
+This where local macros and local functions come handy.  Note how next-method-p and call-next-method are local operators only available in a defmethod scope.
+pjb
+This allows code walking and macro-expansion to work.
+lisp123
+pjb: Thanks for this useful information, just trying to process it now
+rotateq
+lisp123: but you maybe could wrap a symbol-macrolet or macrolet form around
+lisp123
+pjb: Thanks, I think I get most of it. Does that mean something like LET was defined in a way that allows arbitrary macros to occur within it and be macroexpanded?
+lisp123
+rotateq: I will read into that as well
+rotateq
+lisp123: but be careful, they can't fire always (the macrolets). well, at compile-time
+rotateq
+and no, i would say it's more to the macroexpander itself
+pjb
+rotateq: the point is that slot lists in defclass are not lisp forms, they're just literal arguments to defclass, and no macroexpansion is done on them, so symbol-macrolets cannot work.
+lisp123
+(I guess LET is a special form, but assuming it was implemented as a macro)
+rotateq
+LET, LET* and LOCALLY are special ops
+pjb
+rotateq: again, if you want to be able to use such extensions, you need to define your own defclass macro to perform the required macroexpansions.
+rotateq
+okay pjb! thanks :)
+rotateq
+no lisp123, but you can build LET on LAMBDA of course if you want
+pjb
+rotateq: yes. But you can essentially ignore the difference between special operators and macros, since an implementation can implement any special operator as a macro, and any standard macro as a special operator.
+rotateq
+yes yes
+rotateq
+or as shown in the wonderful and heavy 10 pages paper about metacircular semantics
+rotateq
+"oh, now we define LABELS with FLET"
+17:03 lisp123
+https://github.com/sbcl/sbcl/blob/d35ad6f9bee212499cb827fec3195bf2064c10a2/src/code/parse-body.lisp#L20
+lisp123
+An Example of what pjb just said
+lisp123
+I get it now - thanks!
