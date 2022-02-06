@@ -1,3 +1,5 @@
+You have joined the channel
+lisp123 has joined (~lisp123@5.30.23.247)
 Topic: Common Lisp questions answered here! (Lisp-Koans #u"https://github.com/google/lisp-koans") (CL-on-Exercism #u"https://exercism.io/tracks/common-lisp") (Online-Tutorial #u"http://cliki.net/Online+Tutorial") (Books #u"http://cliki.net/Lisp+Books")
 phoe set the topic at: 21 May 2021 at 6:00 pm
 Mode: +nt
@@ -120,7 +122,7 @@ lisp123
 From Stack Overflow: By mixing &rest parameters and keyword parameters in the same parameter list, you won't be able to enter any rest parameters that don't match your keyword parameter which is why you enter into a breakloop here.
 lisp123
 Does that mean, in the absence of &allow-other-keys, there is no point to mixing &rest and &key unless one wants to collect all the arguments into a list?
-21:46 lisp123
+lisp123
 Seems like you can't have any more variables apart from those defined by keywords, but just want to confirm as I wasn't sure from reading this
 bremner
 well, not sure what you mean, but &aux variables are a thing
@@ -134,3 +136,58 @@ bremner
 it suggest to me you should avoid having both &rest and &key :P
 lisp123
 :)
+mfiano
+bremner: That is bad advice. It is a very common idiom
+bremner
+yeah, I know, but that documentation...
+bremner
+I mean, I guess I don't know what is common, but I use it
+bremner
+afair, it just works
+bremner
+the docs sound (to me) like keyword parameters end up in the &rest list
+bremner
+but I think that's wrong
+lisp123
+bremner: they do
+bremner
+blergh
+lisp123
+(defun test (&rest a &key b) (list a b))
+lisp123
+(test :b 2) -> ((:B 2 ) 2)
+lisp123
+(test 'a :b 2) -> error
+lisp123
+(test :b 2 'a) -> error
+22:01 lisp123
+https://stackoverflow.com/questions/55130957/lambda-list-error-with-rest-and-key-arguments-in-common-lisp/55131982 was the most useful source
+bremner
+huh. TIL. Or maybe I knew and forgot.
+lisp123
+probably the latter
+lisp123
+:)
+22:03 bremner
+and is there some standard function or macro to postprocess the &rest list and get rid of the keywords?
+bremner
+because hand parsing argument lists, not for me.
+22:03 lisp123
+just don't use &key?
+lisp123
+i think you may be after &optional
+lisp123
+the reason for &key is to allow for out of order arguments
+bremner
+no, I prefer &key to &optional
+bremner
+but whatever, it is what it is.
+lisp123
+I guess you can write something very easily, a quick funciton that takes the second argument of the list in &rest
+lisp123
+But from what I can see &rest and &key are combined to allow for &allow-other-keys in generic functions
+lisp123
+haven't see any another meaningful use cases
+waleee has joined (~waleee@2001:9b0:21d:fc00:398f:b003:b90d:acf4)
+lisp123
+(although I guess it could be useful at times to analyse what was passed in, but then again there is supplied-argument-p for that too)
