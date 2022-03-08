@@ -21,3 +21,7 @@ So if you have to export too much from a package, it may be a sign that you are 
 Sometimes the export list can be long, but conceptually simple. Eg. you may have large enumerations, but conceptually, it's a single thing that is exported.
 pjb
 In CL, enumerations can often be represented using keywords.  But you may still want to use specific symbols to avoid collisions between homonyms.
+
+Now, beach advocates for avoiding :use or use-package, and instead, use short package names, and use qualified symbols to refer symbols from another package: foo:bar ;  one problem I see with this way of doing, is that there's no declaration of the dependency between the current package and the package FOO: you have to scan the whole sources to detect those dependencies.  If you use a package in a defpackage form, then you only have to
+pjb
+scan the defpackage forms to see the dependencies between the package. 
